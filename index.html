@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayan Sharma | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a2a3a;
+            --secondary-color: #007bff;
+            --accent-color: #3498db;
+            --text-color: #495057;
+            --light-text-color: #f8f9fa;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.1);
+            --border-radius-lg: 1rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Hero Section */
+        #hero {
+            background-color: var(--primary-color);
+            color: var(--light-text-color);
+            padding: 6rem 0;
+            text-align: center;
+            border-bottom-left-radius: 4rem;
+            border-bottom-right-radius: 4rem;
+            animation: slideInDown 1s ease-in-out;
+            position: relative;
+            z-index: 10;
+        }
+
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid var(--secondary-color);
+            box-shadow: var(--shadow-light);
+            margin-bottom: 1.5rem;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        #hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        #hero h1::after {
+            content: '';
+            position: absolute;
+            right: -5px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 80%;
+            background-color: var(--light-text-color);
+            animation: blink 0.8s infinite;
+        }
+
+        .typed-text {
+            color: var(--accent-color);
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-top: 0.5rem;
+            animation: fadeInUp 1s ease-in-out 0.5s forwards;
+            opacity: 0;
+        }
+
+        .social-links {
+            margin-top: 2rem;
+            animation: fadeIn 1.5s ease-in-out 1s forwards;
+            opacity: 0;
+        }
+
+        .social-links a {
+            color: var(--light-text-color);
+            font-size: 2rem;
+            margin: 0 1rem;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-light);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .about-card p {
+            font-size: 1.1rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        }
+
+        .project-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--secondary-color);
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-card .tech-list {
+            font-style: italic;
+            color: #777;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .project-card ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .project-card ul li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+        }
+
+        .project-card ul li::before {
+            content: "\f00c";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+        
+        /* Skills section */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .skill-item {
+            background-color: var(--accent-color);
+            color: var(--light-text-color);
+            padding: 0.8rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            background-color: #2980b9;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: #888;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="hero">
+        <div class="container">
+            <img src="https://via.placeholder.com/150" alt="Ayan Sharma" class="profile-photo">
+            <h1>Ayan Sharma</h1>
+            <p class="typewriter-text"></p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/ayan-sharma-code" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/CodewithAyan12" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="card about-card">
+                <p>
+                    I am a motivated and curious third-year B.Tech student in Information Technology with a strong foundation in software development and a keen interest in **AI** and **Machine Learning**. I am proficient in **Java, HTML, CSS, and JavaScript**, with hands-on experience building web applications. I'm passionate about continuous learning, problem-solving, and contributing to impactful projects.
+                </p>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                <div class="card project-card">
+                    <h3>Task Scheduler Web App</h3>
+                    <span class="tech-list">React, Node.js, Express, MongoDB, Tailwind, Firebase</span>
+                    <ul>
+                        <li>Developed a full-stack task management platform with a calendar-based scheduling system that **boosted productivity** for users.</li>
+                        <li>Implemented real-time attendance tracking with data visualization to help students monitor their academic performance.</li>
+                        <li>Integrated secure authentication and personalized dashboards, ensuring a **scalable multi-user experience**.</li>
+                        <li>**Deployed** the application via Vercel, Render, and MongoDB Atlas for high availability and cloud scalability.</li>
+                    </ul>
+                </div>
+
+                <div class="card project-card">
+                    <h3>AI-Powered Breed Recognition System (SIH 2025)</h3>
+                    <span class="tech-list">Python, TensorFlow, Keras, OpenCV, Flask, MongoDB</span>
+                    <ul>
+                        <li>Engineered an **AI-based image classification system** to recognize cattle and buffalo breeds, providing confidence scores to assist farmers and veterinarians.</li>
+                        <li>Designed and implemented a **CNN pipeline** using TensorFlow/Keras and OpenCV to significantly improve recognition accuracy.</li>
+                        <li>Utilized a MongoDB backend to deliver data-driven breed insights, supporting **rural development**.</li>
+                        <li>Selected for Smart India Hackathon 2025, showcasing **innovation and AI expertise**.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Technical Skills</h2>
+            <div class="card">
+                <div class="skills-grid">
+                    <span class="skill-item">JavaScript</span>
+                    <span class="skill-item">Java</span>
+                    <span class="skill-item">SQL</span>
+                    <span class="skill-item">Python</span>
+                    <span class="skill-item">React.js</span>
+                    <span class="skill-item">HTML</span>
+                    <span class="skill-item">CSS</span>
+                    <span class="skill-item">Node.js</span>
+                    <span class="skill-item">REST APIs</span>
+                    <span class="skill-item">MongoDB</span>
+                    <span class="skill-item">PostgresSQL</span>
+                    <span class="skill-item">Prompt Engineering</span>
+                    <span class="skill-item">LLM Training</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Ayan Sharma. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Typing Effect
+        document.addEventListener('DOMContentLoaded', () => {
+            const textElement = document.querySelector('.typewriter-text');
+            const phrases = ['Aspiring AI & ML Enthusiast', 'Software Developer', 'B.Tech Student in IT'];
+            let phraseIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function type() {
+                const currentPhrase = phrases[phraseIndex];
+                if (isDeleting) {
+                    textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                if (!isDeleting && charIndex === currentPhrase.length) {
+                    isDeleting = true;
+                    setTimeout(type, 1500); // Pause before deleting
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    setTimeout(type, 500); // Pause before typing next phrase
+                } else {
+                    setTimeout(type, isDeleting ? 75 : 150);
+                }
+            }
+            type();
+
+            // Intersection Observer for fade-in effect
+            const sections = document.querySelectorAll('section');
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.2
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
